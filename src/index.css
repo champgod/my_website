@@ -1,0 +1,113 @@
+:root {
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --text: #1c1c1a;
+  --muted: #6b6b66;
+  --border: #e4e3dc;
+  --accent: #2f5d50;
+  --accent-soft: #e3ece8;
+  --radius: 12px;
+  color-scheme: light;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141413;
+    --surface: #1d1d1b;
+    --text: #ecebe6;
+    --muted: #9b9a93;
+    --border: #2e2e2b;
+    --accent: #8cc4b1;
+    --accent-soft: #233630;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 64px 20px 40px;
+}
+
+/* Header */
+.hero { display: flex; gap: 24px; align-items: center; margin-bottom: 40px; }
+.avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); }
+.hero h1 { font-size: 2.5rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+.tagline { color: var(--muted); max-width: 52ch; }
+.links { display: flex; flex-wrap: wrap; gap: 16px; list-style: none; padding: 0; margin: 12px 0 0; font-size: 0.95rem; }
+
+/* Tabs */
+.tabs {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px; margin-bottom: 32px;
+}
+.tab {
+  padding: 8px 14px; border-radius: 999px;
+  color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.95rem;
+  transition: background 0.15s, color 0.15s;
+}
+.tab:hover { color: var(--text); background: var(--accent-soft); }
+.tab.active { color: var(--accent); background: var(--accent-soft); }
+
+/* Section */
+.section { animation: fade 0.25s ease-out; }
+.section > h2 { font-size: 1.5rem; margin-bottom: 20px; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .section { animation: none; } }
+
+/* About */
+.prose p + p { margin-top: 1em; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 28px 0 0; }
+.facts div { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.facts dt { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.facts dd { margin: 2px 0 0; font-weight: 500; }
+
+/* Projects */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 10px; transition: border-color 0.15s; }
+.card:hover { border-color: var(--accent); }
+.card h3 { font-size: 1.1rem; }
+.card p { color: var(--muted); font-size: 0.95rem; flex: 1; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.tags li { font-size: 0.75rem; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+
+/* Songs */
+.songs { list-style: none; padding: 0; margin: 0; }
+.songs li { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.songs .num { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9rem; padding-top: 2px; }
+.song-title { font-weight: 600; }
+.artist { font-weight: 400; color: var(--muted); }
+
+/* Thoughts */
+.thoughts article { padding: 20px 0; border-bottom: 1px solid var(--border); }
+.thoughts article:first-child { padding-top: 0; }
+.thoughts time { font-size: 0.85rem; color: var(--muted); }
+.thoughts h3 { font-size: 1.15rem; margin: 4px 0 8px; }
+
+footer { margin-top: 64px; color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 520px) {
+  .page { padding-top: 40px; }
+  .hero { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .hero h1 { font-size: 2rem; }
+}
