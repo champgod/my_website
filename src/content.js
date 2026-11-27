@@ -6,9 +6,9 @@ export const profile = {
   tagline: "Welcome to my website! Here you'll find stuff about me that I believe to be worth your time.",
   showPhoto: true, // photo is src/assets/hero.png — replace that file with your own
   links: [
-    { label: 'GitHub', href: 'https://github.com/' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-    { label: 'Email', href: 'mailto:you@example.com' },
+    { label: 'GitHub', href: 'https://github.com/champgod' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/pranav-talatam' },
+    { label: 'Email', href: 'mailto:talatampranav@berkeley.edu' },
   ],
 }
 
@@ -29,7 +29,7 @@ export const projects = [
     title: 'This website',
     description: 'My personal site, built with React and Vite.',
     tags: ['React', 'Vite', 'CSS'],
-    link: 'https://github.com/',
+    link: 'https://github.com/champgod/my_website',
   },
   {
     title: 'Project two',
