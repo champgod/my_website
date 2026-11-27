@@ -30,6 +30,7 @@ export default function App() {
 
   return (
     <div className="page">
+      <p className="notice" role="status">🚧 Page under development</p>
       <header className="hero">
         {profile.showPhoto && <img src={heroImg} alt="" className="avatar" />}
         <div>
